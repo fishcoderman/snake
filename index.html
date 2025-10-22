@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="经典贪吃蛇游戏 - 基于HTML5 Canvas开发">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- 游戏菜单 -->
+        <div id="gameMenu" class="game-menu">
+            <h1 class="game-title">贪吃蛇</h1>
+            <div class="menu-content">
+                <div class="difficulty-selector">
+                    <h2>选择难度</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="EASY">简单</button>
+                        <button class="difficulty-btn active" data-difficulty="MEDIUM">中等</button>
+                        <button class="difficulty-btn" data-difficulty="HARD">困难</button>
+                    </div>
+                </div>
+                <button id="startButton" class="start-button">开始游戏</button>
+                <div class="game-info">
+                    <p>使用方向键或 WASD 控制蛇的移动</p>
+                    <p>空格键暂停/继续游戏</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏画布容器 -->
+        <div id="gameContainer" class="game-container" style="display: none;">
+            <!-- 计分板 -->
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="score-label">当前分数:</span>
+                    <span id="currentScore" class="score-value">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">最高分:</span>
+                    <span id="highScore" class="score-value">0</span>
+                </div>
+            </div>
+
+            <!-- 游戏画布 -->
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- 控制面板 -->
+            <div class="control-panel">
+                <button id="pauseButton" class="control-btn">
+                    <span class="btn-text">暂停</span>
+                </button>
+                <button id="restartButton" class="control-btn">
+                    <span class="btn-text">重新开始</span>
+                </button>
+                <button id="menuButton" class="control-btn">
+                    <span class="btn-text">返回菜单</span>
+                </button>
+            </div>
+
+            <!-- 移动端虚拟按键 -->
+            <div id="mobileControls" class="mobile-controls">
+                <div class="dpad">
+                    <button class="dpad-btn dpad-up" data-direction="UP">↑</button>
+                    <button class="dpad-btn dpad-left" data-direction="LEFT">←</button>
+                    <button class="dpad-btn dpad-right" data-direction="RIGHT">→</button>
+                    <button class="dpad-btn dpad-down" data-direction="DOWN">↓</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 暂停覆盖层 -->
+        <div id="pauseOverlay" class="overlay" style="display: none;">
+            <div class="overlay-content">
+                <h2>游戏暂停</h2>
+                <p>按空格键或点击继续按钮恢复游戏</p>
+            </div>
+        </div>
+
+        <!-- 游戏结束覆盖层 -->
+        <div id="gameOverOverlay" class="overlay" style="display: none;">
+            <div class="overlay-content">
+                <h2>游戏结束</h2>
+                <p class="final-score">最终分数: <span id="finalScore">0</span></p>
+                <p id="newHighScore" class="new-high-score" style="display: none;">🎉 新纪录!</p>
+                <div class="overlay-buttons">
+                    <button id="playAgainButton" class="overlay-btn">再玩一次</button>
+                    <button id="backToMenuButton" class="overlay-btn">返回菜单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 模块 -->
+    <script src="js/models.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/gameLogic.js"></script>
+    <script src="js/gameController.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

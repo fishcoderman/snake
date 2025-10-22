@@ -1,0 +1,552 @@
+/**
+ * 贪吃蛇游戏样式表
+ * 包含响应式设计和移动端适配
+ */
+
+/* ===== 全局样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* ===== 应用容器 ===== */
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* ===== 游戏菜单 ===== */
+.game-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 26, 46, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.5s ease-in;
+}
+
+.game-title {
+    font-size: 4rem;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+.menu-content {
+    text-align: center;
+}
+
+/* 难度选择器 */
+.difficulty-selector {
+    margin-bottom: 30px;
+}
+
+.difficulty-selector h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.difficulty-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: 2px solid #3282b8;
+    background: transparent;
+    color: #3282b8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.difficulty-btn:hover {
+    background: #3282b8;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 130, 184, 0.4);
+}
+
+.difficulty-btn.active {
+    background: #3282b8;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(50, 130, 184, 0.6);
+}
+
+/* 开始按钮 */
+.start-button {
+    padding: 15px 50px;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    margin-bottom: 20px;
+}
+
+.start-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+}
+
+.start-button:active {
+    transform: translateY(-1px);
+}
+
+/* 游戏信息 */
+.game-info {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #aaaaaa;
+}
+
+.game-info p {
+    margin: 5px 0;
+}
+
+/* ===== 游戏容器 ===== */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* 计分板 */
+.score-board {
+    display: flex;
+    gap: 40px;
+    background: rgba(26, 26, 46, 0.9);
+    padding: 15px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-label {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #3282b8;
+}
+
+/* 分数增加动画 */
+@keyframes scoreIncrease {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+        color: #ffd700;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.score-increase {
+    animation: scoreIncrease 0.3s ease-out;
+}
+
+/* 游戏画布 */
+#gameCanvas {
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    background: #1a1a2e;
+}
+
+/* 控制面板 */
+.control-panel {
+    display: flex;
+    gap: 15px;
+}
+
+.control-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background: rgba(26, 26, 46, 0.9);
+    color: #ffffff;
+    border: 2px solid #3282b8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: #3282b8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 130, 184, 0.4);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== 移动端虚拟按键 ===== */
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+}
+
+.dpad {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.dpad-btn {
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid #3282b8;
+    color: #3282b8;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dpad-btn:active,
+.dpad-btn.active {
+    background: #3282b8;
+    color: #ffffff;
+    transform: scale(0.95);
+}
+
+.dpad-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.dpad-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.dpad-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.dpad-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* ===== 覆盖层 ===== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.overlay-content {
+    background: rgba(26, 26, 46, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.overlay-content p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: #aaaaaa;
+}
+
+.final-score {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 20px 0;
+}
+
+.final-score span {
+    font-size: 3rem;
+    color: #3282b8;
+    font-weight: bold;
+}
+
+.new-high-score {
+    font-size: 1.5rem;
+    color: #ffd700;
+    margin: 10px 0;
+    animation: pulse 1s infinite;
+}
+
+.overlay-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.overlay-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.overlay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== 消息提示 ===== */
+.game-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(26, 26, 46, 0.95);
+    color: #ffffff;
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease-in;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.game-message.fade-out {
+    animation: fadeOut 0.3s ease-out;
+}
+
+/* ===== 动画 ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ===== 响应式设计 ===== */
+
+/* 平板端 (768px - 1023px) */
+@media screen and (max-width: 1023px) {
+    .game-title {
+        font-size: 3rem;
+    }
+
+    .score-board {
+        gap: 30px;
+        padding: 12px 30px;
+    }
+
+    .score-value {
+        font-size: 1.5rem;
+    }
+
+    .difficulty-buttons {
+        flex-direction: column;
+    }
+}
+
+/* 移动端 (< 768px) */
+@media screen and (max-width: 767px) {
+    .game-menu {
+        padding: 30px 20px;
+        width: 90%;
+    }
+
+    .game-title {
+        font-size: 2.5rem;
+    }
+
+    .difficulty-selector h2 {
+        font-size: 1.2rem;
+    }
+
+    .difficulty-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .start-button {
+        padding: 12px 40px;
+        font-size: 1.2rem;
+    }
+
+    .score-board {
+        gap: 20px;
+        padding: 10px 20px;
+        flex-direction: column;
+    }
+
+    .score-value {
+        font-size: 1.8rem;
+    }
+
+    .control-panel {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .control-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    .overlay-content {
+        padding: 30px 20px;
+        width: 90%;
+    }
+
+    .overlay-content h2 {
+        font-size: 2rem;
+    }
+
+    .final-score span {
+        font-size: 2.5rem;
+    }
+
+    .overlay-buttons {
+        flex-direction: column;
+    }
+
+    .game-info {
+        font-size: 0.8rem;
+    }
+
+    /* 显示移动端控制 */
+    .mobile-controls {
+        display: block;
+    }
+}
+
+/* 小屏幕移动端 (< 480px) */
+@media screen and (max-width: 479px) {
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .game-menu {
+        padding: 20px 15px;
+    }
+
+    .overlay-content {
+        padding: 20px 15px;
+    }
+
+    .dpad {
+        width: 130px;
+        height: 130px;
+    }
+
+    .dpad-btn {
+        font-size: 1.2rem;
+    }
+}
+
+/* 横屏优化 */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .game-container {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .score-board {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .control-panel {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .game-menu {
+        padding: 20px;
+    }
+
+    .game-title {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+}
