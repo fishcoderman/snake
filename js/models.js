@@ -7,7 +7,7 @@
 const GAME_CONFIG = {
     DIFFICULTIES: {
         EASY: {
-            speed: 5,           // 格/秒
+            speed: 4,           // 格/秒
             gridSize: { rows: 20, cols: 20 },
             initialLength: 3,
             scoreMultiplier: 1.0
