@@ -13,7 +13,7 @@ const GAME_CONFIG = {
             scoreMultiplier: 1.0
         },
         MEDIUM: {
-            speed: 8,
+            speed: 6,
             gridSize: { rows: 25, cols: 25 },
             initialLength: 4,
             scoreMultiplier: 1.5
